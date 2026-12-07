@@ -1,0 +1,13 @@
+{
+  "gate_stack": {
+    "t_hfo2_nm": 10,
+    "k_hfo2": 20,
+    "t_il_nm": 1.95,
+    "k_il": 3.9
+  },
+  "mu_cm2_v_s": 100.0,
+  "width_um": 20.0,
+  "length_um": 10.0,
+  "na_cm3": 1e+16,
+  "vth0_v": 0.5
+}

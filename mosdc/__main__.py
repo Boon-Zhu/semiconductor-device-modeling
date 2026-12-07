@@ -8,7 +8,10 @@ from .device import Device, device_point
 def run_device(args):
     device = Device.from_json(args.params)
     point = device_point(device, args.vg, args.vd, args.vs, args.vb)
-    print(json.dumps(asdict(point), allow_nan=False))
+    output = asdict(point)
+    output.update(eot_nm=device.eot_nm, cox_f_m2=device.cox_f_m2,
+                  gamma_sqrt_v=device.gamma_sqrt_v)
+    print(json.dumps(output, allow_nan=False))
 
 
 def main():
