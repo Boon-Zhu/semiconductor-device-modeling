@@ -14,6 +14,14 @@ T_K = 300.0
 NI_CM3 = 1e10
 
 
+def _stack_eot_nm(t_hfo2_nm, k_hfo2, t_il_nm, k_il):
+    for name, value in (("t_hfo2_nm", t_hfo2_nm), ("k_hfo2", k_hfo2),
+                        ("t_il_nm", t_il_nm), ("k_il", k_il)):
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+            raise ValueError(f"gate_stack.{name} must be a finite positive number")
+    return K_SIO2 * (t_hfo2_nm / k_hfo2 + t_il_nm / k_il)
+
+
 @dataclass(frozen=True)
 class Device:
     eot_nm: float
@@ -37,7 +45,12 @@ class Device:
     def from_dict(cls, data):
         if not isinstance(data, dict):
             raise ValueError("device parameters must form a JSON object")
+        if ("gate_stack" in data) == ("eot_nm" in data):
+            raise ValueError("provide exactly one of eot_nm and gate_stack")
         try:
+            if "gate_stack" in data:
+                data = data.copy()
+                data["eot_nm"] = _stack_eot_nm(**data.pop("gate_stack"))
             return cls(**data)
         except TypeError as error:
             raise ValueError(f"invalid device parameters: {error}") from error
