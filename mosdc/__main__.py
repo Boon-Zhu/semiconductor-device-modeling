@@ -3,6 +3,7 @@ from dataclasses import asdict
 import json
 
 from .device import Device, device_point
+from . import sweep
 
 
 def run_device(args):
@@ -23,6 +24,7 @@ def main():
         device.add_argument("--" + terminal, type=float, required=True,
                             metavar="V", help=f"{terminal} terminal potential (V)")
     device.set_defaults(run=run_device)
+    sweep.register(commands)
     args = parser.parse_args()
     try:
         args.run(args)
