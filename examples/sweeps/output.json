@@ -1,0 +1,22 @@
+{
+  "device": {
+    "eot_nm": 3.9,
+    "mu_cm2_v_s": 100.0,
+    "width_um": 20.0,
+    "length_um": 10.0,
+    "na_cm3": 1e+16,
+    "vth0_v": 0.5
+  },
+  "scan_variable": "vds_v",
+  "vgs_v": [
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "vs_v": 2.0,
+  "vb_v": 1.5,
+  "start_v": 0.0,
+  "stop_v": 1.5,
+  "points": 61
+}
