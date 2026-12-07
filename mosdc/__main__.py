@@ -4,6 +4,7 @@ import json
 
 from .device import Device, device_point
 from . import sweep
+from . import inverter
 
 
 def run_device(args):
@@ -25,6 +26,7 @@ def main():
                             metavar="V", help=f"{terminal} terminal potential (V)")
     device.set_defaults(run=run_device)
     sweep.register(commands)
+    inverter.register(commands)
     args = parser.parse_args()
     try:
         args.run(args)
