@@ -24,3 +24,18 @@ python -m unittest discover -v
 | HfO₂/SiO₂ 栅叠层、结构示意和等 EOT 自检 | [栅叠层工作点](docs/gate-stack.md) |
 | 单管输出特性与转移特性 | [扫描命令、曲线、CSV 与单点复算](docs/sweeps.md) |
 | 论文图 3 的原始出处、数字化、读图误差及样品参数 | [Heo 等的参考曲线](data/heo2008/README.md) |
+| 用图 3(b) 的低漏压数据拟合常数迁移率 | [选点、最小二乘与复算](docs/mobility.md) |
+| 用固定参数预测图 3(a) | [输出曲线叠图与分区误差](docs/prediction.md) |
+| 电阻负载反相器的工作点 | [连接方式、电流残差与解析检查](docs/inverter.md) |
+| 固定论文参数下的多负载电路验证 | [传输特性、负载线交点及逐点残差](docs/paper-inverter.md) |
+
+## 用论文器件求工作点
+
+图 3(b) 的 14 个数字化点给出常数迁移率约 166 cm²/(V·s)。以下两条命令载入同一份固定参数。第一条指定漏压，第二条让电阻与器件方程共同确定漏压。
+
+```sh
+python -m mosdc device --params data/heo2008/calibration/device.json --vg 0.8 --vd 0.1 --vs 0 --vb 0
+python -m mosdc inverter --params data/heo2008/calibration/device.json --vin 0.8 --vdd 1.2 --rl-ohm 100000
+```
+
+单管在给定漏压下得到 22.194 µA。接入 100 kΩ 负载后，输出约 0.04998 V，两支路电流均约为 11.500 µA。此处源体接地。阈值以下模型取截止，论文的亚阈值电流留作后续模型的参照。
