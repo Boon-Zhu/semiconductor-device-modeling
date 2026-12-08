@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="350" viewBox="0 0 720 350" role="img" aria-labelledby="title desc">
+  <title id="title">高 k 栅叠层体硅 NMOS 剖面</title>
+  <desc id="desc">栅下依次为 HfO₂ 和界面介质。p 型硅表面的电子反型沟道连接 n+ 源区与漏区。体端位于衬底。</desc>
+  <rect width="720" height="350" fill="white"/>
+  <g stroke="#344758" stroke-width="2">
+    <rect x="64" y="175" width="592" height="109" fill="#f4e4d1"/>
+    <path d="M103 175h143v28q0 20-20 20h-103q-20 0-20-20z" fill="#b5d7de"/>
+    <path d="M474 175h143v28q0 20-20 20h-103q-20 0-20-20z" fill="#b5d7de"/>
+    <rect x="246" y="78" width="228" height="33" fill="#384f61"/>
+    <rect x="246" y="111" width="228" height="40" fill="#c8d7f3"/>
+    <rect x="246" y="151" width="228" height="24" fill="#d7ead6"/>
+    <path d="M246 178h228" stroke="#a34214" stroke-width="6"/>
+    <path d="M360 49v29m-184 58v39m368-39v39m-184 109v25" fill="none"/>
+    <path d="m381 206 12-23" fill="none"/>
+  </g>
+  <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#172c3c">
+    <text x="360" y="40">G · 栅端</text>
+    <text x="360" y="101" fill="#fff">栅电极</text>
+    <text x="360" y="137">HfO₂ 高 k 层</text>
+    <text x="360" y="169">界面介质层 IL</text>
+    <text x="176" y="128">S · 源端</text>
+    <text x="544" y="128">D · 漏端</text>
+    <text x="176" y="204">n⁺ 源区</text>
+    <text x="544" y="204">n⁺ 漏区</text>
+    <text x="360" y="222">电子反型沟道</text>
+    <text x="360" y="266">p 型硅衬底</text>
+    <text x="360" y="331">B · 体端</text>
+  </g>
+</svg>
