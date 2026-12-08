@@ -10,17 +10,11 @@ from statistics import mean
 
 from .device import Device
 from .sweep import sweep_points
+from .tables import write_table
 
 
 DATA = Path(__file__).resolve().parents[1] / "data/heo2008"
 OVERDRIVES_V = (0.0, 0.25, 0.50, 0.75, 1.0)
-
-
-def write_table(path, rows):
-    with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def compare(predictions):

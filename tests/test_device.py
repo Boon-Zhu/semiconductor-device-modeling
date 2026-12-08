@@ -64,6 +64,31 @@ class DeviceCommandTests(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(message, result.stderr)
 
+    def test_translating_decimal_biases_preserves_both_region_boundaries(self):
+        params = ROOT / "data/heo2008/calibration/device.json"
+        for vg, vd, region in [(0.07, 0.10, "cutoff"), (0.32, 0.25, "saturation"),
+                               (0.07 + 1e-12, 0.10, "saturation"),
+                               (0.32, 0.25 - 1e-12, "linear")]:
+            original = self.point(vg, vd, params=params)
+            self.assertEqual(original["region"], region)
+            for offset in (0.1, 1, -2):
+                with self.subTest(offset=offset, vg=vg, vd=vd):
+                    shifted = self.point(vg + offset, vd + offset, offset, offset, params=params)
+                    self.assertEqual(shifted["region"], region)
+                    self.assertAlmostEqual(shifted["id_a"], original["id_a"], delta=1e-12)
+                    if region == "cutoff":
+                        self.assertEqual(shifted["id_a"], 0)
+                    else:
+                        self.assertGreater(shifted["id_a"], 0)
+
+    def test_negative_scientific_notation_reaches_the_device_model(self):
+        self.assertEqual(self.point("-1e-3", 0.1)["region"], "cutoff")
+        for vd, vs, condition in [("-1e-3", 0, "VDS < 0"), (0.1, "-1E-3", "VSB < 0")]:
+            with self.subTest(condition=condition):
+                result = run_device(1, vd, vs=vs)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(condition, result.stderr)
+
     def test_invalid_device_parameters_identify_the_field(self):
         original = json.loads(PARAMS.read_text())
         with tempfile.TemporaryDirectory() as directory:

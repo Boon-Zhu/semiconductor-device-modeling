@@ -1,7 +1,6 @@
 """Generate the Heo 600 mJ/cm² resistor-load inverter experiment."""
 
 import argparse
-import csv
 from dataclasses import asdict
 import json
 from pathlib import Path
@@ -10,6 +9,7 @@ from matplotlib.figure import Figure
 
 from .device import Device, device_point
 from .inverter import CURRENT_TOL_A, solve_inverter
+from .tables import write_table
 
 
 PARAMETERS = Path(__file__).resolve().parents[1] / "data/heo2008/calibration/device.json"
@@ -17,13 +17,6 @@ VDD_V = 1.2
 SELECTED_VIN_V = 0.57
 LOADS_OHM = (10000, 47000)
 SWEEP_V = tuple(i / 100 for i in range(121))
-
-
-def write_rows(path, rows):
-    with path.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def transfer(device, output_dir):
@@ -45,7 +38,7 @@ def transfer(device, output_dir):
     ax.grid(alpha=0.25)
     ax.legend(title="Load resistance")
     fig.savefig(output_dir / "transfer.png", dpi=160)
-    write_rows(output_dir / "transfer.csv", rows)
+    write_table(output_dir / "transfer.csv", rows)
     return rows
 
 
@@ -76,7 +69,7 @@ def load_lines(device, operating_points, output_dir):
     ax.grid(alpha=0.25)
     ax.legend()
     fig.savefig(output_dir / "load-lines.png", dpi=160)
-    write_rows(output_dir / "load-lines.csv", rows)
+    write_table(output_dir / "load-lines.csv", rows)
 
 
 def main():
