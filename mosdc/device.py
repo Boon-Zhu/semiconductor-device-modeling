@@ -76,11 +76,18 @@ class DevicePoint:
     region: str
 
 
+def _channel_overdrive(vg, channel_v, vth):
+    overdrive = (vg - channel_v) - vth
+    # A rounded terminal potential or threshold can differ from its nominal
+    # value by half an ulp. Resolve ties at the precision of these inputs.
+    roundoff_v = (math.ulp(vg) + math.ulp(channel_v) + math.ulp(vth)) / 2
+    return 0.0 if abs(overdrive) < roundoff_v else overdrive
+
+
 def device_point(device, vg, vd, vs, vb):
     """Evaluate the four absolute terminal potentials, all in volts."""
     if not all(math.isfinite(v) for v in (vg, vd, vs, vb)):
         raise ValueError("terminal potentials must be finite (V)")
-    vgs = vg - vs
     vds = vd - vs
     vsb = vs - vb
     if vds < 0:
@@ -89,10 +96,10 @@ def device_point(device, vg, vd, vs, vb):
         raise ValueError(f"VSB < 0: VS - VB = {vsb:g} V")
     phi_f = (K_B_J_K * T_K / Q_C) * math.log(device.na_cm3 / NI_CM3)
     vth = device.vth0_v + device.gamma_sqrt_v * (math.sqrt(2 * phi_f + vsb) - math.sqrt(2 * phi_f))
-    vov = vgs - vth
+    vov = _channel_overdrive(vg, vs, vth)
     if vov <= 0:
         return DevicePoint(0.0, vth, "cutoff")
     beta = device.mu_cm2_v_s * 1e-4 * device.cox_f_m2 * device.width_um / device.length_um
     u = min(vds, vov)
-    region = "linear" if vds < vov else "saturation"
+    region = "linear" if _channel_overdrive(vg, vd, vth) > 0 else "saturation"
     return DevicePoint(beta * u * (vov - 0.5 * u), vth, region)

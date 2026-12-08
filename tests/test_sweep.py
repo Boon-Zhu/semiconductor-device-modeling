@@ -17,6 +17,15 @@ def mosdc(*arguments):
 
 
 class SweepTest(unittest.TestCase):
+    def test_negative_exponents_in_multi_value_gate_option(self):
+        with TemporaryDirectory() as output:
+            mosdc("sweep", "output", "--params", PARAMS, "--vgs", "-1e-3", "-2E-2",
+                  "--start", 0, "--stop", 1, "--points", 2, "--out-dir", output)
+            with (Path(output) / "output.csv").open() as stream:
+                rows = list(csv.DictReader(stream))
+        self.assertEqual([float(r["vgs_v"]) for r in rows], [-0.001, -0.001, -0.02, -0.02])
+        self.assertTrue(all(r["region"] == "cutoff" for r in rows))
+
     def test_output_curves_agree_with_four_terminal_operating_point(self):
         with TemporaryDirectory() as output:
             mosdc("sweep", "output", "--params", PARAMS, "--vgs", 1, 1.5,

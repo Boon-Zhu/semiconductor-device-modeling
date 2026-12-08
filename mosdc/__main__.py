@@ -1,10 +1,19 @@
 import argparse
 from dataclasses import asdict
 import json
+import re
 
 from .device import Device, device_point
 from . import sweep
 from . import inverter
+
+
+class VoltageArgumentParser(argparse.ArgumentParser):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Use the newer argparse numeric-prefix rule on Python 3.12 too.
+        # Subparsers inherit this class, including multi-value sweep options.
+        self._negative_number_matcher = re.compile(r"-\.?\d")
 
 
 def run_device(args):
@@ -17,7 +26,7 @@ def run_device(args):
 
 
 def main():
-    parser = argparse.ArgumentParser(prog="mosdc")
+    parser = VoltageArgumentParser(prog="mosdc")
     commands = parser.add_subparsers(dest="command", required=True)
     device = commands.add_parser("device", help="four-terminal NMOS operating point")
     device.add_argument("--params", required=True, help="device parameter JSON file")
